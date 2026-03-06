@@ -1,0 +1,181 @@
+    <!DOCTYPE html>
+    <html>
+    <head>
+    <title>Data Murid</title>
+
+    <style>
+    body{
+        font-family: Arial;
+        background:#ffffff;
+        color:rgb(0, 0, 0);
+    }
+
+    
+    .container{
+        width:500px;
+        margin:auto;
+        justify-content: center;
+        height: 100vh;
+        padding:30px;
+        background-color: white;
+        box-shadow: 0px 0px 20px rgb(157, 155, 167);
+    }
+
+   
+    h1{
+        color: rgb(0, 0, 0);
+        text-align:center;
+        text-decoration: underline;
+    }
+
+    
+    input{
+        width:70%;
+        padding:10px;
+        margin-bottom:20px; 
+        border-radius: 15px;
+        width: 90%;
+    }
+
+    
+    button{
+        background-color: rgb(0, 0, 0);
+        color:rgb(255, 255, 255);
+        padding: 30px;
+        border-radius: 15px;
+        width: 100%;
+        padding:10px 20px;
+        border:none;    
+        margin-right:10px;
+        cursor:pointer;
+    }
+
+
+   
+    .card{
+        background:#ddd;
+        color:black;
+        padding:20px;
+        margin-top:20px;
+        border-radius:5px;
+    }
+    </style>
+
+    </head>
+    <body>
+
+    <div class="container">
+
+    <h1>Input Data Murid</h1>
+
+    <h3>Nama:</h3>
+    <input type="text" id="nama" placeholder="Nama Murid">
+
+    <h3>Kelas:</h3>
+    <input type="text" id="kelas" placeholder="Kelas Murid">
+
+    <h3>Nilai:</h3>
+    <input type="number" id="nilai" placeholder="Nilai Murid">
+
+    <br><br>
+
+    <button onclick="tambahMurid()">Tambah Murid</button>
+
+    <h2>Hasil</h2>
+    <hr>
+
+    <div id="hasil"></div>
+
+    </div>
+
+    <script>
+
+    let dataMurid = [];
+    let indexEdit = -1;
+
+    function tambahMurid(){
+
+    let nama = document.getElementById("nama").value;
+    let kelas = document.getElementById("kelas").value;
+    let nilai = Number(document.getElementById("nilai").value);
+
+    if(nama=="" || kelas=="" || nilai==""){
+    alert("Data tidak boleh kosong!");
+    return;
+    }
+
+    let status = nilai >= 75 ? "Lulus" : "Tidak Lulus";
+    let grade="";
+
+    if(nilai>=90){
+    grade="A";
+    }else if(nilai>=80){
+    grade="B";
+    }else if(nilai>=70){
+    grade="C";
+    }else{
+    grade="D";
+    }
+
+    let murid={
+    nama:nama,
+    kelas:kelas,
+    nilai:nilai,
+    status:status,
+    grade:grade
+    };
+
+    if(indexEdit==-1){
+    dataMurid.push(murid);
+    }else{
+    dataMurid[indexEdit]=murid;
+    indexEdit=-1;
+    }
+
+    tampilkanData();
+
+    document.getElementById("nama").value="";
+    document.getElementById("kelas").value="";
+    document.getElementById("nilai").value="";
+    }
+
+    function tampilkanData(){
+
+    let hasil=document.getElementById("hasil");
+    hasil.innerHTML="";
+
+    for(let i=0;i<dataMurid.length;i++){
+
+    hasil.innerHTML+=`
+    <div class="card">
+    <b>Nama:</b> ${dataMurid[i].nama} <br>
+    <b>Kelas:</b> ${dataMurid[i].kelas} <br>
+    <b>Nilai:</b> ${dataMurid[i].nilai} <br>
+    <b>Status:</b> ${dataMurid[i].status} <br>
+    <b>Grade:</b> ${dataMurid[i].grade} <br><br>
+
+    <button onclick="editData(${i})">Edit</button>
+    <button onclick="hapusData(${i})">Hapus</button>
+    </div>
+    `;
+    }
+    }
+
+    function editData(index){
+
+    document.getElementById("nama").value=dataMurid[index].nama;
+    document.getElementById("kelas").value=dataMurid[index].kelas;
+    document.getElementById("nilai").value=dataMurid[index].nilai;
+
+    indexEdit=index;
+    }
+
+    function hapusData(index){
+    dataMurid.splice(index,1);
+    tampilkanData();
+    }
+
+    </script>
+
+    </body>
+    </html>
